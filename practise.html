@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoneySpace Coffee</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23fff1d6'/%3E%3Ccircle%20cx='16'%20cy='10'%20r='6'%20fill='%23ffb74d'/%3E%3Crect%20x='6'%20y='18'%20width='20'%20height='8'%20rx='2'%20fill='%23d95a00'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff8e7;
+      --accent:#ffcf66;
+      --text:#332a1e;
+      --card:#fffdf9;
+      --dark-bg:#0e0e0f;
+      --dark-text:#eef2ea;
+      --dark-card:#161616;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .brand{font-family: Georgia, serif; font-weight:700; letter-spacing:0.5px}
+    header{background:linear-gradient(90deg,var(--accent),#ffdd9c)}
+    .content-card{background:var(--card); border-radius:.5rem; box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .carousel-inner img{width:100%; height:420px; object-fit:cover; border-radius:.45rem}
+    .dark-mode{background:var(--dark-bg); color:var(--dark-text)}
+    .dark-mode header{background:#2a2a2a}
+    .dark-mode .content-card{background:var(--dark-card)}
+    .theme-btn{min-width:150px}
+    a.nav-link{color:inherit; text-decoration:none}
+    footer{background:#2b2b2b; color:#fff}
+    @media (max-width:576px){ .carousel-inner img{height:260px} }
+  </style>
+</head>
+<body>
+  <header class="py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <div class="brand h4 mb-0">HoneySpace</div>
+        <div class="small">Coffee • Honey • Pastries</div>
+      </div>
+      <nav class="d-flex gap-3 align-items-center">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container text-center my-3">
+    <button id="themeToggle" class="btn btn-outline-dark theme-btn">Toggle Dark Mode</button>
+  </div>
+
+  <main id="home" class="container my-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-md-6">
+        <div class="p-4 content-card">
+          <h2 class="mb-3">Welcome to HoneySpace</h2>
+          <p class="mb-3">HoneySpace is a cozy coffee shop in Astana where freshly brewed coffee meets natural honey and homemade pastries. Enjoy signature honey lattes, sweet honey desserts and warm buns in a calm, friendly atmosphere.</p>
+          <div class="accordion" id="shopMenu">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#drinks">
+                  Drinks
+                </button>
+              </h2>
+              <div id="drinks" class="accordion-collapse collapse" data-bs-parent="#shopMenu">
+                <div class="accordion-body">Espresso • Americano • Latte • Cappuccino • Honey Latte • Tea • Honey Lemonade</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bakery">
+                  Bakery & Desserts
+                </button>
+              </h2>
+              <div id="bakery" class="accordion-collapse collapse" data-bs-parent="#shopMenu">
+                <div class="accordion-body">Croissants • Buns • Muffins • Honey Cheesecake • Honey Cake</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <a class="btn btn-primary" href="#menu">View Full Menu</a>
+            <a class="btn btn-outline-primary" href="#contact">Contact & Visit</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="content-card p-0 overflow-hidden">
+          <div id="cafeCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" alt="HoneySpace interior 1">
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="HoneySpace interior 2">
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80" alt="HoneySpace interior 3">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#cafeCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#cafeCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="menu" class="row mt-5">
+      <div class="col-12">
+        <h3 class="mb-3">Sample Menu</h3>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="p-3 content-card h-100">
+          <h5>Coffee & Drinks</h5>
+          <ul class="mb-0">
+            <li>Honey Latte</li>
+            <li>Cappuccino</li>
+            <li>Cold Brew</li>
+            <li>Honey Lemonade</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="p-3 content-card h-100">
+          <h5>Bakery</h5>
+          <ul class="mb-0">
+            <li>Cinnamon Buns</li>
+            <li>Butter Croissant</li>
+            <li>Honey Muffin</li>
+            <li>Cheesecake</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="p-3 content-card h-100">
+          <h5>Honey & Gifts</h5>
+          <ul class="mb-0">
+            <li>Local Wildflower Honey</li>
+            <li>Honey Jars (Small / Large)</li>
+            <li>Gift Sets</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="py-4">
+    <div class="container text-center">
+      <div class="mb-2">© 2025 HoneySpace</div>
+      <div class="mb-2">📍 Mangilik El 66, Astana</div>
+      <div>
+        <a class="me-3" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a class="me-3" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:info@honeyspace.kz">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      if(document.body.classList.contains('dark-mode')){
+        btn.textContent = 'Switch to Light Mode';
+      } else {
+        btn.textContent = 'Toggle Dark Mode';
+      }
+    });
+  </script>
+</body>
+</html>
